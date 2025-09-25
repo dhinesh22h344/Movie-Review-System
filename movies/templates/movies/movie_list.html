@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movies List</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: linear-gradient(to right,#74ebd5,#ACB6E5); margin:0; padding:0; color:#333;}
+        .container { width:80%; margin:50px auto; background: rgba(255,255,255,0.95); padding:30px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+        h1 { text-align:center; color:#2c3e50; margin-bottom:30px;}
+        a { text-decoration:none; color:#2980b9; font-weight:bold; margin:0 5px;}
+        a:hover { color:#e74c3c; }
+        button { background-color:#2980b9; color:white; padding:10px 20px; border:none; border-radius:8px; cursor:pointer;}
+        button:hover { background-color:#e74c3c; }
+        ul { list-style:none; padding:0; }
+        li { background:#f7f7f7; margin-bottom:10px; padding:15px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; }
+        .stars { color: gold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Movies List</h1>
+    <a href="{% url 'movie_add' %}">Add Movie</a>
+    <ul>
+      {% for movie in object_list %}
+        <li>
+            <span>
+                <a href="{% url 'movie_detail' movie.id %}">{{ movie.name }}</a> |
+                <span class="stars">
+                    {% with movie.rating|floatformat:0 as r %}
+                        {% for i in "12345678910"|slice:":r"|make_list %}&#9733;{% endfor %}
+                        {% for i in "12345678910"|slice:"r:"|make_list %}&#9734;{% endfor %}
+                    {% endwith %}
+                </span>
+            </span>
+            <span>
+                <a href="{% url 'movie_update' movie.id %}">Edit</a> |
+                <a href="{% url 'movie_delete' movie.id %}">Delete</a>
+            </span>
+        </li>
+      {% empty %}
+        <li>No movies added yet.</li>
+      {% endfor %}
+    </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ object.name }}</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: #333;
+        }
+
+        .container {
+            width: 70%;
+            margin: 80px auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #6a0572;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px #fff;
+        }
+
+        p {
+            font-size: 20px;
+            margin: 15px 0;
+        }
+
+        .stars {
+            color: gold;
+            font-size: 22px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #ff6f61;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #6a0572;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff6f61, #ff9472);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #6a0572, #c06c84);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>{{ object.name }}</h1>
+    <p><strong>Director:</strong> {{ object.director }}</p>
+    <p><strong>Rating:</strong>
+        <span class="stars">
+            {% with object.rating|floatformat:0 as r %}
+                {% for i in "12345678910"|slice:":r"|make_list %}&#9733;{% endfor %}
+                {% for i in "12345678910"|slice:"r:"|make_list %}&#9734;{% endfor %}
+            {% endwith %}
+        </span>
+    </p>
+    <br>
+    <a href="{% url 'movie_list' %}"><button>Back to Movies List</button></a>
+</div>
+</body>
+</html>
